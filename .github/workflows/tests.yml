@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   test:
@@ -27,8 +31,18 @@ jobs:
       - name: Запустить тесты
         run: pytest --alluredir=allure-results
 
-      - name: Сохранить результаты Allure как артефакт
-        uses: actions/upload-artifact@v4
+      - name: Собрать Allure отчёт
+        uses: simple-elf/allure-report-action@master
+        if: always()
         with:
-          name: allure-results
-          path: allure-results
+          allure_results: allure-results
+          allure_history: allure-history
+          keep_reports: 20
+
+      - name: Опубликовать отчёт на GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        if: always()
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: allure-history
