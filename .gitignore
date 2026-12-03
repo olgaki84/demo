@@ -1,0 +1,15 @@
+# виртуальное окружение
+venv/
+
+# кэши pytest
+.pytest_cache/
+
+# результаты и отчёты
+allure-results/
+reports/
+logs/
+
+# служебные файлы PyCharm
+.idea/
+
+__pycache__/
