@@ -30,7 +30,7 @@ def pytest_runtest_makereport(item, call):
     outcome = yield
     report = outcome.get_result()
 
-    if report.when == "call" and report.failed:
+    if report.when == "call" and (report.failed or hasattr(report, "wasxfail")):
         driver = getattr(item, "funcargs", {}).get("driver")
 
         if driver:
